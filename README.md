@@ -9,4 +9,4 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Dat file du lieu goc vao `data/raw/` (co commit). `data/processed/` va `models/` khong commit, chay code trong `src/` de tao lai.
+Du lieu goc dat trong `data/raw/`, chi doc, khong sua truc tiep. `data/processed/` va `models/` duoc commit de ca nhom dung chung mot tap train/test va model.
