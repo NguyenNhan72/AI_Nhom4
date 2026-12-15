@@ -3,3 +3,8 @@ __pycache__/
 .ipynb_checkpoints/
 *.pyc
 .env
+
+# File sinh ra khi chay code, khong commit
+data/processed/*
+models/*
+!**/.gitkeep
