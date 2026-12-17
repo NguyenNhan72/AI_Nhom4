@@ -83,15 +83,16 @@
 .sg-note {padding:16px; border-radius:10px; background:#e2f4ed; color:#195d51}
 
 /* Dự đoán giá */
-.sg-fields {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:18px 0}
-.sg-fields .wide {grid-column:1/-1}
-.sg-fields label {font-size:15px; font-weight:bold}
-.sg-fields input, .sg-fields select, .sg-card button {
-    color:#456562; margin-top:6px; border:1px solid #bfd1cd; background:#f8fbfa; padding:12px; border-radius:9px;
-    font:400 15px/1.45 Inter,Arial,sans-serif; width:100%; opacity:1; cursor:not-allowed
+.stApp .st-key-sg-prediction {
+    background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px;
+    color:var(--ink); color-scheme:light;
 }
-.sg-fields input::placeholder {color:#526d70}
-.sg-card button {background:#426e67; color:white; font-weight:bold}
+.stApp .st-key-sg-prediction label p {color:var(--ink); font-weight:600}
+.stApp .st-key-sg-prediction [data-testid="stBaseButton-primary"] {
+    background:var(--accent); border-color:var(--accent); color:#fff;
+    min-height:46px; border-radius:9px; font-weight:600;
+}
+.stApp .st-key-sg-prediction [data-testid="stBaseButton-primary"]:hover {background:#125851}
 .sg-dark {background:#125851; color:white; align-self:flex-start; border:0}
 .sg-dark strong {font-size:40px; padding:12px 0 18px; border-bottom:1px solid #398178}
 .sg-line {margin:18px 0}
@@ -104,6 +105,6 @@
 @media (max-width:580px) {
     .stApp .st-key-sg-hero {padding:20px}
     .sg-row {display:grid; grid-template-columns:minmax(0,1fr)}
-    .sg-fields {grid-template-columns:1fr}
+    .stApp .st-key-sg-prediction {padding:16px}
     .sg-top span:first-child, .sg-label {letter-spacing:1px}
 }
