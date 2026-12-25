@@ -1,4 +1,4 @@
-"""Biểu đồ EDA (chỉ vẽ trên tập train, chạy: python -m src.visualize) và biểu đồ so sánh mô hình."""
+"""Biểu đồ EDA (chỉ vẽ trên tập train, chạy: python -m src.visualize), so sánh mô hình và feature importance."""
 import matplotlib.pyplot as plt
 import numpy as np
 import seaborn as sns
@@ -12,7 +12,9 @@ BLUE = "#257de0"
 # Mỗi loại nhà giữ một màu cố định trong mọi biểu đồ.
 TYPE_COLORS = {"Căn hộ chung cư": BLUE, "Nhà riêng": "#f47230", "Đất": "#00b894"}
 DIVERGING = LinearSegmentedColormap.from_list("corr", ["#f47230", "#efefef", BLUE])
-LABELS = {"area": "Diện tích", "width": "Chiều rộng", "bedrooms": "Phòng ngủ", "price": "Giá"}
+LABELS = {"area": "Diện tích", "width": "Chiều rộng", "bedrooms": "Phòng ngủ", "price": "Giá",
+          "district": "Quận, huyện", "property_type": "Loại bất động sản",
+          "frontage": "Mặt tiền/hẻm", "legal_status": "Pháp lý"}
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 10, "axes.titlesize": 12, "axes.titleweight": "bold",
@@ -151,6 +153,26 @@ def actual_vs_predicted(actual, predictions):
     axes[0].set_ylabel("Giá dự đoán (tỷ đồng, trục log)")
     axes[0].annotate("đoán đúng", (ends[1], ends[1]), xytext=(-8, -2), textcoords="offset points",
                      ha="right", color="#666666")
+    return fig
+
+
+def tree_importance_bars(importance):
+    return bars(importance.rename(LABELS) * 100, "Feature importance của Decision Tree", "% mức giảm sai số của cây", 1, 3.6)
+
+
+def permutation_bars(tables):
+    """Ba mô hình cùng một thứ tự đặc trưng để dễ so theo hàng ngang."""
+    order = sum(t["mean"] for t in tables.values()).sort_values().index
+    fig, axes = plt.subplots(1, len(tables), figsize=(12, 4), sharex=True, sharey=True, layout="constrained")
+    for ax, (name, table) in zip(axes, tables.items()):
+        values = table["mean"][order]
+        drawn = ax.barh([LABELS[f] for f in order], values, height=0.6, color=BLUE)
+        ax.bar_label(drawn, [f"{v:.2f}".replace(".", ",") for v in values], padding=4)
+        ax.set_title(name)
+        ax.grid(axis="y", visible=False)
+        ax.tick_params(axis="y", length=0)
+        ax.margins(x=0.15)
+    fig.supxlabel("Sai số trung vị tăng thêm khi xáo trộn cột (tỷ đồng)", fontsize=10, color="#666666")
     return fig
 
 

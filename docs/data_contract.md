@@ -220,6 +220,8 @@ Do T51 tạo. Mỗi danh sách xếp từ quan trọng nhất đến ít nhất.
 ```json
 {
   "decision_tree_importance": [{"feature": "area", "importance": null}],
+  "permutation_metric": "medae",
+  "permutation_unit": "tỷ đồng",
   "permutation_importance": {
     "linear_regression": [{"feature": "area", "mean": null, "std": null}],
     "polynomial_regression": [{"feature": "area", "mean": null, "std": null}],
@@ -227,6 +229,8 @@ Do T51 tạo. Mỗi danh sách xếp từ quan trọng nhất đến ít nhất.
   }
 }
 ```
+
+`mean` là mức tăng của sai số trung vị (tỷ đồng) khi xáo trộn cột đó trên tập test, `std` là độ dao động giữa các lần xáo trộn. Tạo bằng `python -m src.importance`.
 
 ## 7. Ai cần làm gì theo contract
 

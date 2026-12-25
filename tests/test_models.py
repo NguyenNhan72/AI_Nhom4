@@ -9,6 +9,7 @@ import numpy as np
 from src.config import CATEGORICAL_FEATURES, FEATURES, MODELS_DIR
 from src.data_loader import load_split
 from src.evaluate import METRICS_FILE, MODEL_NAMES, cv_scores, evaluate_model, load_models
+from src.importance import IMPORTANCE_FILE, original_feature, tree_importance
 from src.train import linear_model
 
 
@@ -54,6 +55,17 @@ class SavedModelTests(unittest.TestCase):
             for key, value in evaluate_model(y_test, model.predict(X_test)).items():
                 with self.subTest(model=name, metric=key):
                     self.assertAlmostEqual(metrics["models"][name][f"test_{key}"], value, places=6)
+
+    @unittest.skipUnless(IMPORTANCE_FILE.exists(), "chưa chạy src.importance")
+    def test_importance(self):
+        self.assertEqual(original_feature("num__area"), "area")
+        self.assertEqual(original_feature("cat__property_type_Đất"), "property_type")
+        tree = tree_importance(load_models()["decision_tree"])
+        self.assertEqual(set(tree.index), set(FEATURES))
+        self.assertAlmostEqual(tree.sum(), 1)
+        saved = json.loads(IMPORTANCE_FILE.read_text(encoding="utf-8"))
+        self.assertEqual([r["feature"] for r in saved["decision_tree_importance"]], list(tree.index))
+        self.assertEqual(list(saved["permutation_importance"]), list(MODEL_NAMES))
 
 
 if __name__ == "__main__":
