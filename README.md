@@ -15,6 +15,7 @@ Tao lai du lieu, bieu do va mo hinh (can `data_public.csv` tai tu Kaggle trong `
 python -m src.clean_data      # data/processed/train.csv, test.csv
 python -m src.visualize       # reports/figures/eda_*.png
 python -m src.train           # models/*.pkl, reports/cv_results.json (2-3 phut)
+python -m src.evaluate        # reports/metrics.json: diem tren tap test
 python -m unittest discover -s tests
 ```
 

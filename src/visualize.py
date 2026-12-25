@@ -1,4 +1,4 @@
-"""Biểu đồ EDA, chỉ vẽ trên tập train. Chạy: python -m src.visualize"""
+"""Biểu đồ EDA (chỉ vẽ trên tập train, chạy: python -m src.visualize) và biểu đồ so sánh mô hình."""
 import matplotlib.pyplot as plt
 import numpy as np
 import seaborn as sns
@@ -115,6 +115,43 @@ def eda_figures(df):
         "eda_bar_count_district": bars(by_district.size(), "Số tin theo quận, huyện (tập train)", "Số tin", 0),
         "eda_bar_count_type": bars(df.groupby("property_type").size(), "Số tin theo loại (tập train)", "Số tin", 0, 2.4),
     }
+
+
+def model_comparison(metrics, names):
+    """RMSE và R² của ba mô hình, đặt cạnh nhau điểm CV và điểm test."""
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4), layout="constrained")
+    y = np.arange(len(names))
+    for ax, key, title, digits in ((axes[0], "rmse", "RMSE (tỷ đồng, thấp hơn là tốt hơn)", 1),
+                                   (axes[1], "r2", "R² (cao hơn là tốt hơn)", 2)):
+        for offset, part, color, label in ((-0.19, "cv", "#84b9f3", "Cross-validation (train)"),
+                                           (0.19, "test", BLUE, "Tập test")):
+            values = [metrics["models"][n][f"{part}_{key}"] for n in names]
+            drawn = ax.barh(y + offset, values, height=0.34, color=color, label=label)
+            ax.bar_label(drawn, [f"{v:.{digits}f}".replace(".", ",") for v in values], padding=4)
+        ax.set_yticks(y, names.values())
+        ax.invert_yaxis()
+        ax.set_title(title)
+        ax.grid(axis="y", visible=False)
+        ax.tick_params(axis="y", length=0)
+        ax.margins(x=0.12)
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",")))
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=2, frameon=False)
+    return fig
+
+
+def actual_vs_predicted(actual, predictions):
+    fig, axes = plt.subplots(1, len(predictions), figsize=(12, 4.3), sharex=True, sharey=True, layout="constrained")
+    ends = [actual.min(), actual.max()]
+    for ax, (name, pred) in zip(axes, predictions.items()):
+        ax.scatter(actual, pred, s=8, alpha=0.25, color=BLUE, linewidths=0, rasterized=True)
+        ax.plot(ends, ends, color="#666666", linewidth=1.5, linestyle=(0, (4, 3)))
+        plain_log(ax, "x")
+        plain_log(ax, "y")
+        ax.set(title=name, xlabel="Giá thật (tỷ đồng, trục log)")
+    axes[0].set_ylabel("Giá dự đoán (tỷ đồng, trục log)")
+    axes[0].annotate("đoán đúng", (ends[1], ends[1]), xytext=(-8, -2), textcoords="offset points",
+                     ha="right", color="#666666")
+    return fig
 
 
 def main():
