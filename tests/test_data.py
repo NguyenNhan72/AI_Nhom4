@@ -90,7 +90,7 @@ class ProcessedTests(unittest.TestCase):
                          X_train[X_train["property_type"] == "Căn hộ chung cư"]["bedrooms"].median())
         self.assertGreater(medians.loc["Căn hộ chung cư", "bedrooms"], 0)
         out = prep.transform(X_test.assign(district="Quận lạ"))
-        self.assertFalse(np.isnan(out).any())
+        self.assertFalse(out.isna().any().any())
 
 
 if __name__ == "__main__":

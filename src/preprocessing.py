@@ -3,10 +3,11 @@
 Luôn đặt trong Pipeline cùng mô hình: khi gọi fit(X_train, y_train) thì median, trung bình,
 độ lệch chuẩn và danh mục chỉ được học từ tập train, nên không rò rỉ thông tin tập test.
 """
+import numpy as np
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
 
 from src.config import CATEGORICAL_FEATURES, NUMERIC_FEATURES
 
@@ -31,12 +32,17 @@ class TypeMedianImputer(BaseEstimator, TransformerMixin):
         return X
 
 
-def build_preprocessor():
-    """Điền ô thiếu, chuẩn hóa cột số, one-hot cột phân loại (giá trị lạ thành toàn số 0)."""
-    return make_pipeline(
-        TypeMedianImputer(),
-        ColumnTransformer([
-            ("num", StandardScaler(), NUMERIC_FEATURES),
-            ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), CATEGORICAL_FEATURES),
-        ]),
-    )
+def build_preprocessor(log=True):
+    """Điền ô thiếu, lấy log và chuẩn hóa cột số, one-hot cột phân loại (giá trị lạ thành toàn số 0).
+
+    log=True dùng log(1 + x) vì diện tích lệch mạnh và width, bedrooms có số 0.
+    """
+    scale = StandardScaler()
+    if log:
+        scale = make_pipeline(FunctionTransformer(np.log1p, feature_names_out="one-to-one"), scale)
+    columns = ColumnTransformer([
+        ("num", scale, NUMERIC_FEATURES),
+        ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), CATEGORICAL_FEATURES),
+    ])
+    # Trả về bảng có tên cột để mô hình đa thức chọn cột và để đọc hệ số.
+    return make_pipeline(TypeMedianImputer(), columns.set_output(transform="pandas"))

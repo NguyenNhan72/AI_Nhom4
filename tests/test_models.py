@@ -1,0 +1,52 @@
+"""Chạy từ thư mục dự án: python -m unittest discover -s tests"""
+
+import json
+import math
+import unittest
+
+import joblib
+import numpy as np
+
+from src.config import CATEGORICAL_FEATURES, FEATURES, MODELS_DIR
+from src.data_loader import load_split
+from src.evaluate import cv_scores, evaluate_model
+from src.train import linear_model
+
+NAMES = ("linear_regression", "polynomial_regression", "decision_tree")
+
+
+class EvaluateTests(unittest.TestCase):
+    def test_hand_calculated(self):
+        # Sai số 0, 0, 2: RMSE = căn(4/3); R2 = 1 - 4/2 = -1 (kém hơn đoán bằng trung bình)
+        scores = evaluate_model([1, 2, 3], [1, 2, 5])
+        self.assertAlmostEqual(scores["rmse"], math.sqrt(4 / 3))
+        self.assertAlmostEqual(scores["r2"], -1)
+
+    def test_cv_is_repeatable(self):
+        X, y = load_split("train")
+        X, y = X.head(1000), y.head(1000)
+        self.assertEqual(cv_scores(linear_model(), X, y), cv_scores(linear_model(), X, y))
+
+
+@unittest.skipUnless((MODELS_DIR / "metadata.json").exists(), "chưa chạy src.train")
+class SavedModelTests(unittest.TestCase):
+    def test_models_predict(self):
+        X, _ = load_split("train")
+        sample = X.head(200).copy()
+        sample.loc[0, "district"] = "Quận lạ"
+        sample.loc[1, ["width", "bedrooms"]] = np.nan
+        for name in NAMES:
+            with self.subTest(model=name):
+                price = joblib.load(MODELS_DIR / f"{name}.pkl").predict(sample)
+                self.assertTrue(np.isfinite(price).all() and (price > 0).all())
+
+    def test_metadata_matches_contract(self):
+        meta = json.loads((MODELS_DIR / "metadata.json").read_text(encoding="utf-8"))
+        self.assertEqual(meta["features"], FEATURES)
+        self.assertEqual(list(meta["categories"]), CATEGORICAL_FEATURES)
+        self.assertEqual(len(meta["categories"]["district"]), 22)
+        self.assertGreater(meta["ranges"]["bedrooms"]["min"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
