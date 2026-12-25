@@ -3,5 +3,6 @@ numpy
 scikit-learn==1.8.0
 matplotlib
 seaborn
-streamlit>=1.68.0
+streamlit>=1.69.0
+altair
 joblib

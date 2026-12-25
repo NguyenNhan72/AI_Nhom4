@@ -1,6 +1,11 @@
+import pandas as pd
 import streamlit as st
 
-from ui_t57 import card, chart, heading, row
+from src.config import FEATURES
+from ui_t57 import bar_chart, card, district_map, heading, report, row, show_chart, train_data, vn
+
+df = train_data()
+metrics = report("metrics")
 
 heading(
     "Dự đoán giá bất động sản TP.HCM",
@@ -19,11 +24,27 @@ with st.container(key="sg-hero"):
     st.page_link("pages/4_Price_Prediction.py", label="Dự đoán giá  →")
 
 row(
-    card("Số mẫu đã xử lý", "<strong>—</strong>"),
-    card("Số đặc trưng", "<strong>—</strong>"),
-    card("Nguồn dự kiến", "<strong>Kaggle</strong>"),
+    card("Số tin đã làm sạch", f"<strong>{vn(metrics['n_train'] + metrics['n_test'])}</strong>"),
+    card("Đặc trưng đầu vào", f"<strong>{len(FEATURES)}</strong>"),
+    card("Quận, huyện", f"<strong>{df['district'].nunique()}</strong>"),
+    card("Train / test", f"<strong>{vn(metrics['n_train'])} / {vn(metrics['n_test'])}</strong>"),
 )
-row(
-    chart("Phân bố giá nhà", "Số mẫu theo khoảng giá (tỷ đồng)", "Chờ dữ liệu để vẽ biểu đồ tần suất"),
-    chart("Giá theo quận, huyện", "Giá trung vị (tỷ đồng) theo khu vực", "Chờ dữ liệu để so sánh khu vực"),
-)
+row(card(
+    "Bài toán",
+    "<p>Đây là bài toán hồi quy: từ diện tích, khu vực, loại nhà và các đặc điểm khác, mô hình ước tính giá rao bán. "
+    "Ba thuật toán được so sánh là Linear Regression, Polynomial Regression và Decision Tree.</p>",
+))
+
+unit_price = (df["price"] * 1000 / df["area"]).groupby(df["district"]).median().sort_values(ascending=False)
+left, right = st.columns(2, gap="medium")
+with left:
+    edges = [0, 1, 2, 5, 10, 20, 50, 100, float("inf")]
+    names = ["Dưới 1", "1 đến 2", "2 đến 5", "5 đến 10", "10 đến 20", "20 đến 50", "50 đến 100", "Trên 100"]
+    groups = pd.cut(df["price"], edges, labels=names).value_counts(sort=False)
+    show_chart("price", "Phân bố giá", f"Khoảng giá (tỷ đồng). Một nửa số tin dưới {vn(df['price'].median(), 1)} tỷ.",
+               bar_chart(groups, "Số tin"))
+    show_chart("unit", "10 khu vực có giá mỗi m² cao nhất", "Giá trung vị. Trang Phân tích dữ liệu có đủ các khu vực.",
+               bar_chart(unit_price.head(10), "Triệu đồng/m²"))
+with right:
+    show_chart("map", "Bản đồ giá mỗi m²", "Giá trung vị theo quận, huyện. Rê chuột vào từng khu vực để xem số.",
+               district_map(unit_price, "Triệu đồng/m²"))

@@ -6,7 +6,8 @@ Do an mon Tri tue nhan tao - Nhom 4.
 
 ```
 pip install -r requirements.txt
-streamlit run app.py
+streamlit run app.py               # 5 trang: tong quan, phan tich, so sanh, du doan, yeu to
+python -m src.predict              # du doan thu mot can ho
 ```
 
 Tao lai du lieu, bieu do va mo hinh (can `data_public.csv` tai tu Kaggle trong `data/raw/`):

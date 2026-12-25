@@ -48,4 +48,11 @@ Lý do:
 Sau khi đánh giá các bộ dữ liệu dựa trên kết quả khảo sát T19 và kiểm tra thực tế T20, nhóm đề xuất lựa chọn **Dataset 3 – Ho Chi Minh City Real Estate Data 2025** làm nguồn dữ liệu chính thức cho các giai đoạn tiếp theo của dự án.
 Việc lựa chọn này sẽ là cơ sở để tiến hành các bước xử lý dữ liệu, phân tích khám phá và xây dựng mô hình dự đoán giá bất động sản tại Thành phố Hồ Chí Minh.
 
+## 6. Ảnh và ranh giới dùng trên web
 
+| File | Nguồn | Giấy phép | Thay đổi |
+|---|---|---|---|
+| `static/hcmc_skyline.jpg` | [Ho Chi Minh City Skyline](https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City_Skyline.jpg), tác giả Pimnl, Wikimedia Commons, chụp 25/04/2024 | CC0 | Bản rộng 1280 px |
+| `assets/hcmc_districts.geojson` | [geoBoundaries VNM ADM2](https://www.geoboundaries.org/api/current/gbOpen/VNM/ADM2/) (OCHA ROAP), ranh giới năm 2020 | CC BY 3.0 IGO | Chỉ giữ TP.HCM, thêm dấu tiếng Việt, gộp Quận 2, Quận 9 và Thủ Đức thành Thành phố Thủ Đức |
+
+Hai file này chỉ để trình bày, không dùng để huấn luyện mô hình.
