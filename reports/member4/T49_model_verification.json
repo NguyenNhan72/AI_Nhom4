@@ -1,0 +1,25 @@
+{
+  "model": "models/decision_tree.pkl",
+  "sha256": "f3bf51981c05f1a92cecf2fd2c53a0f6e3d1f22545c6595d0bb164e8447df494",
+  "n_train": 14905,
+  "params": {
+    "max_depth": 20,
+    "min_samples_leaf": 5,
+    "min_samples_split": 50
+  },
+  "depth": 20,
+  "leaves": 583,
+  "sample_input": {
+    "area": 160.0,
+    "width": 9.0,
+    "bedrooms": 0.0,
+    "district": "Thành phố Thủ Đức",
+    "property_type": "Đất",
+    "frontage": "Đường chính",
+    "legal_status": "Không rõ"
+  },
+  "sample_actual_price_billion_vnd": 10.0,
+  "sample_predicted_price_billion_vnd": 14.888610208978493,
+  "prediction_finite_positive": true,
+  "note": "Chỉ load model đã chốt; không huấn luyện hay sửa artifact."
+}
