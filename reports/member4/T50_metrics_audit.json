@@ -1,0 +1,105 @@
+{
+  "n_train": 14905,
+  "n_test": 3727,
+  "same_frozen_models": true,
+  "verified_without_retraining": true,
+  "checks": [
+    {
+      "model": "baseline_mean",
+      "metric": "rmse",
+      "recorded": 38.89995158496471,
+      "recomputed": 38.89995158496471,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "baseline_mean",
+      "metric": "r2",
+      "recorded": -0.000204686873552129,
+      "recomputed": -0.000204686873552129,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "baseline_mean",
+      "metric": "medae",
+      "recorded": 12.526624421335123,
+      "recomputed": 12.526624421335123,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "linear_regression",
+      "metric": "rmse",
+      "recorded": 28.350764857575804,
+      "recomputed": 28.3507648575758,
+      "abs_difference": 3.552713678800501e-15,
+      "pass": true
+    },
+    {
+      "model": "linear_regression",
+      "metric": "r2",
+      "recorded": 0.4687238456768439,
+      "recomputed": 0.4687238456768439,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "linear_regression",
+      "metric": "medae",
+      "recorded": 1.9007596239586197,
+      "recomputed": 1.9007596239586197,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "polynomial_regression",
+      "metric": "rmse",
+      "recorded": 26.56818239404473,
+      "recomputed": 26.56818239404473,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "polynomial_regression",
+      "metric": "r2",
+      "recorded": 0.5334325340727928,
+      "recomputed": 0.5334325340727928,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "polynomial_regression",
+      "metric": "medae",
+      "recorded": 1.7812636103021138,
+      "recomputed": 1.7812636103021138,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "metric": "rmse",
+      "recorded": 28.836116457136438,
+      "recomputed": 28.836116457136438,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "metric": "r2",
+      "recorded": 0.4503777505145641,
+      "recomputed": 0.4503777505145641,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "metric": "medae",
+      "recorded": 1.6993798235505162,
+      "recomputed": 1.6993798235505162,
+      "abs_difference": 0.0,
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}
