@@ -26,8 +26,8 @@ File gốc có tên người đăng và số điện thoại trong `Description`
 | Tên cột | Cột gốc | Vai trò | Kiểu | Đơn vị / giá trị hợp lệ | Xử lý khi thiếu |
 |---|---|---|---|---|---|
 | `area` | `Area` | X | Số thực | m², từ 10 đến 10.000 | Loại dòng |
-| `width` | `Width` | X | Số thực | m, từ 1 đến 100; chung cư ghi 0 | Ngoài khoảng thì coi là thiếu, điền median trong Pipeline |
-| `bedrooms` | `Bedrooms` | X | Số nguyên | 1 đến 20; đất ghi 0 | Ngoài khoảng thì coi là thiếu, điền median trong Pipeline |
+| `width` | `Width` | X | Số thực | m, từ 1 đến 100; chung cư ghi 0 | Ngoài khoảng thì coi là thiếu, điền median theo loại trong Pipeline |
+| `bedrooms` | `Bedrooms` | X | Số nguyên | 1 đến 20; đất ghi 0 | Ngoài khoảng thì coi là thiếu, điền median theo loại trong Pipeline |
 | `district` | tách từ `Location` | X | Phân loại | 22 giá trị ở mục 4.1 | Loại dòng |
 | `property_type` | `Property Type` | X | Phân loại | `Đất`, `Căn hộ chung cư`, `Nhà riêng` | Loại dòng |
 | `frontage` | `Position` | X | Phân loại | `Đường chính`, `Trong hẻm`, `Không rõ` | Ghi `Không rõ` |
@@ -36,7 +36,7 @@ File gốc có tên người đăng và số điện thoại trong `Description`
 
 - Số 0 ở `width` (chung cư) và `bedrooms` (đất) nghĩa là "không áp dụng", không phải dữ liệu thiếu.
 - `price` và giá/m² **không bao giờ** được dùng làm đầu vào của mô hình.
-- Median của `width` và `bedrooms` chỉ được tính trên tập train, bằng `SimpleImputer` trong Pipeline. File CSV để trống các ô này.
+- Median của `width` và `bedrooms` tính riêng cho từng `property_type`, chỉ trên tập train, trong Pipeline (`TypeMedianImputer`). Không dùng median chung, vì hơn nửa dữ liệu là đất nên median chung của `bedrooms` bằng 0. File CSV để trống các ô này.
 - `legal_status` là cột tự trích. Khoảng một nửa số tin không nhắc đến pháp lý, nên `Không rõ` không có nghĩa là nhà không có sổ. Cần ghi hạn chế này trong báo cáo.
 
 ## 4. Quy tắc xử lý
@@ -104,9 +104,11 @@ Số dòng còn lại sau mỗi bước đo trên file gốc. Khi làm T22–T24
 | 4 | Loại giá sai 10 hoặc 100 lần (4.3, bước 1–3) | 23.075 |
 | 5 | Loại giá/m² bất thường (4.3, bước 4–5) | 21.506 |
 | 6 | Xóa tin trùng, giữ dòng đầu tiên | 19.184 |
+| 7 | Xóa dòng trùng cả 8 cột sau khi xử lý | 18.632 |
 
 - Tin trùng là tin giống nhau cả 7 cột gốc: `Price`, `Area`, `Location`, `Property Type`, `Width`, `Position`, `Bedrooms`. Phải xóa **trước** khi chia train/test.
-- Còn lại 10.002 tin đất, 6.657 chung cư, 2.525 nhà riêng.
+- Bước 7 cần thiết vì nhiều tin đăng lại chỉ khác cách ghi địa chỉ. Nếu để lại, khoảng 5% tập test giống hệt một dòng trong tập train.
+- Còn lại 9.644 tin đất, 6.476 chung cư, 2.512 nhà riêng.
 - Chia 80/20 với `random_state=42`, một lần duy nhất.
 - Các ngưỡng trên là quy tắc cố định nên áp dụng trước khi chia. Ngưỡng thống kê như IQR chỉ được tính trên tập train, sau khi chia.
 

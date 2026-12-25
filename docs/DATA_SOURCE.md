@@ -9,25 +9,27 @@ Các tiêu chí bắt buộc gồm: nguồn gốc và giấy phép; đủ mẫu 
 
 ## 3. Kết quả đánh giá
 **Bảng so sánh 3 dataset từ T20** 
-Tiêu chí đánh giá	Dataset 1	Dataset 2	Dataset 3
-Tên dataset	Real Estate in Vietnam	House Price Prediction Dataset Vietnam – 2024	Ho Chi Minh City Real Estate Data 2025
-Giấy phép (License)	Apache 2.0	CC0: Public Domain	CC BY-NC 4.0(Attribution-NonCommercial 4.0 International
-Dùng cho học thuật	Có	Có	Có
-Số dòng	42.257	30.229	51.304
-Số cột	6	12	28
-Cột địa chỉ	address	Address	Location
-Số dòng khớp TP.HCM	14.613	11.798	51.290
-Tỷ lệ thiếu (%)	0,0%	29,1%	25,5%
-Số dòng trùng lặp	2.264	0	0
-Có cột giá	Có	Có	Có
-Có cột diện tích	Có	Có	Có
-Có thông tin quận/huyện	Có	Có	Có
-Có loại bất động sản	Không	Không	Có
-Có thông tin phòng ngủ	Có	Có	Có
-Có thông tin phòng tắm	Có	Có	Có
-Có thông tin mặt tiền/hẻm	Không	Có	Có
-Có thông tin pháp lý	Không	Có	Có
-Thời điểm thu thập	Tháng 02/2025 (theo Kaggle)	Năm 2024	30/09/2025
+
+| Tiêu chí đánh giá | Dataset 1 | Dataset 2 | Dataset 3 |
+|---|---|---|---|
+| Tên dataset | Real Estate in Vietnam | House Price Prediction Dataset Vietnam – 2024 | Ho Chi Minh City Real Estate Data 2025 |
+| Giấy phép (License) | Apache 2.0 | CC0: Public Domain | CC BY-NC 4.0(Attribution-NonCommercial 4.0 International |
+| Dùng cho học thuật | Có | Có | Có |
+| Số dòng | 42.257 | 30.229 | 51.304 |
+| Số cột | 6 | 12 | 28 |
+| Cột địa chỉ | address | Address | Location |
+| Số dòng khớp TP.HCM | 14.613 | 11.798 | 51.290 |
+| Tỷ lệ thiếu (%) | 0,0% | 29,1% | 25,5% |
+| Số dòng trùng lặp | 2.264 | 0 | 0 |
+| Có cột giá | Có | Có | Có |
+| Có cột diện tích | Có | Có | Có |
+| Có thông tin quận/huyện | Có | Có | Có |
+| Có loại bất động sản | Không | Không | Có |
+| Có thông tin phòng ngủ | Có | Có | Có |
+| Có thông tin phòng tắm | Có | Có | Có |
+| Có thông tin mặt tiền/hẻm | Không | Có | Có |
+| Có thông tin pháp lý | Không | Có | Không có cột riêng, chỉ nhắc trong Description |
+| Thời điểm thu thập | Tháng 02/2025 (theo Kaggle) | Năm 2024 | 30/09/2025 |
 
 ## 4. Đề xuất lựa chọn
 **Đề xuất Dataset 3 – Ho Chi Minh City Real Estate Data 2025.**
@@ -39,7 +41,7 @@ Thời điểm thu thập	Tháng 02/2025 (theo Kaggle)	Năm 2024	30/09/2025
 
 Lý do:
 - Phù hợp với phạm với phạm vi đề tài: dataset có quy mô ban đầu lớn nhất 51.304 dòng và nhiều thuộc tính 28 cột.
-- Có đầy đủ các trường dữ liệu quan trọng cho bài toán: Area, Location, Property Type, Bedroom, Bathrooms, Frontage, Legal, Price.
+- Có đầy đủ các trường dữ liệu quan trọng cho bài toán: Area, Location, Property Type, Width, Bedrooms, Bathrooms, Position (đường chính/trong hẻm), Price. Tình trạng pháp lý không có cột riêng, phải trích từ Description (xem `docs/data_contract.md`).
 - Phù hợp với mục tiêu nghiên cứu của dự án.
 
 ## 5. Kết luận
