@@ -9,4 +9,12 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+Tao lai du lieu va bieu do (can `data_public.csv` tai tu Kaggle trong `data/raw/`):
+
+```
+python -m src.clean_data      # data/processed/train.csv, test.csv
+python -m src.visualize       # reports/figures/eda_*.png
+python -m unittest discover -s tests
+```
+
 Du lieu goc dat trong `data/raw/`, chi doc, khong sua truc tiep. `data/processed/` va `models/` duoc commit de ca nhom dung chung mot tap train/test va model.
