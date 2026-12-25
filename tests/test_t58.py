@@ -57,6 +57,9 @@ class PredictTests(unittest.TestCase):
         self.assertIn("Diện tích", warnings_for({**FLAT, "area": 15000.0}, 4.5, self.metadata, self.train)[0])
         self.assertIn("chỉ có 0 tin", warnings_for({**FLAT, "district": "Huyện Củ Chi"}, 4.5, self.metadata, self.train)[0])
 
+        tiny = {**FLAT, "property_type": "Nhà riêng", "area": 10.0, "width": 4.0, "bedrooms": 20.0}
+        self.assertTrue(any("mỗi phòng ngủ" in m for m in warnings_for(tiny, 4.5, self.metadata, self.train)))
+        self.assertTrue(any("Chiều dài" in m for m in warnings_for({**tiny, "width": 50.0}, 4.5, self.metadata, self.train)))
         self.assertIn("Giá dự đoán", warnings_for(FLAT, 5000, self.metadata, self.train)[0])
 
     def test_similar(self):
