@@ -44,4 +44,4 @@ Nếu không giới hạn, cây chia đến khi mỗi lá chỉ còn vài tin, t
 
 ## 5. Feature Importance
 
-Độ quan trọng của một đặc trưng là tổng mức giảm sai số mà nó mang lại trên toàn cây, chia tỷ lệ để cộng lại bằng 1. Chỉ số này cho biết cây **dùng** đặc trưng nào nhiều, không có nghĩa đặc trưng đó là **nguyên nhân** làm giá thay đổi. Phase 6 sẽ so thêm với Permutation Importance.
+Độ quan trọng của một đặc trưng là tổng mức giảm sai số mà nó mang lại trên toàn cây, chia tỷ lệ để cộng lại bằng 1. Chỉ số này cho biết cây **dùng** đặc trưng nào nhiều, không có nghĩa đặc trưng đó là **nguyên nhân** làm giá thay đổi. Phần so sánh với Permutation Importance nằm ở `notebooks/04_feature_importance.ipynb`.
