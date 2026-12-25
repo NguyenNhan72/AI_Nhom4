@@ -1,0 +1,147 @@
+{
+  "decision_tree_importance": [
+    {
+      "feature": "area",
+      "importance": 0.5317910924984824
+    },
+    {
+      "feature": "district",
+      "importance": 0.30137927009613413
+    },
+    {
+      "feature": "width",
+      "importance": 0.07436350743497537
+    },
+    {
+      "feature": "bedrooms",
+      "importance": 0.07194703141683388
+    },
+    {
+      "feature": "property_type",
+      "importance": 0.01094660413963643
+    },
+    {
+      "feature": "frontage",
+      "importance": 0.0061403710674926126
+    },
+    {
+      "feature": "legal_status",
+      "importance": 0.0034321233464451283
+    }
+  ],
+  "permutation_metric": "medae",
+  "permutation_unit": "tỷ đồng",
+  "permutation_importance": {
+    "linear_regression": [
+      {
+        "feature": "area",
+        "mean": 2.4013642672729314,
+        "std": 0.07276972675054483
+      },
+      {
+        "feature": "district",
+        "mean": 1.9032376843726748,
+        "std": 0.07561195288693348
+      },
+      {
+        "feature": "property_type",
+        "mean": 1.106689590850171,
+        "std": 0.05388217822987831
+      },
+      {
+        "feature": "bedrooms",
+        "mean": 1.101859706871259,
+        "std": 0.06738751902606718
+      },
+      {
+        "feature": "width",
+        "mean": 0.7175207837521625,
+        "std": 0.05002461552821743
+      },
+      {
+        "feature": "frontage",
+        "mean": 0.026449669545698672,
+        "std": 0.010921665007338988
+      },
+      {
+        "feature": "legal_status",
+        "mean": 0.01999754245108105,
+        "std": 0.012468797443296589
+      }
+    ],
+    "polynomial_regression": [
+      {
+        "feature": "area",
+        "mean": 2.718769547646489,
+        "std": 0.06791364014374014
+      },
+      {
+        "feature": "district",
+        "mean": 2.1548450122507226,
+        "std": 0.08210263962781689
+      },
+      {
+        "feature": "width",
+        "mean": 1.2783569562119728,
+        "std": 0.0440503139433188
+      },
+      {
+        "feature": "property_type",
+        "mean": 0.592539165802583,
+        "std": 0.02431120776879353
+      },
+      {
+        "feature": "bedrooms",
+        "mean": 0.38970585738756575,
+        "std": 0.023177424032805843
+      },
+      {
+        "feature": "legal_status",
+        "mean": 0.02539476854555588,
+        "std": 0.014289884521069508
+      },
+      {
+        "feature": "frontage",
+        "mean": 0.015964650464204522,
+        "std": 0.011075076933964421
+      }
+    ],
+    "decision_tree": [
+      {
+        "feature": "area",
+        "mean": 2.9006772274934534,
+        "std": 0.08415949732010054
+      },
+      {
+        "feature": "district",
+        "mean": 1.713262683703751,
+        "std": 0.05416765774459643
+      },
+      {
+        "feature": "width",
+        "mean": 0.5847680661018704,
+        "std": 0.0313334776916363
+      },
+      {
+        "feature": "bedrooms",
+        "mean": 0.35120640686500326,
+        "std": 0.016075897638202004
+      },
+      {
+        "feature": "frontage",
+        "mean": 0.12478127094329113,
+        "std": 0.019820702728696286
+      },
+      {
+        "feature": "property_type",
+        "mean": 0.10882515248686069,
+        "std": 0.016270551116157318
+      },
+      {
+        "feature": "legal_status",
+        "mean": 0.05733077006393626,
+        "std": 0.014432051410158298
+      }
+    ]
+  }
+}

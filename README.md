@@ -16,6 +16,7 @@ python -m src.clean_data      # data/processed/train.csv, test.csv
 python -m src.visualize       # reports/figures/eda_*.png
 python -m src.train           # models/*.pkl, reports/cv_results.json (2-3 phut)
 python -m src.evaluate        # reports/metrics.json: diem tren tap test
+python -m src.importance      # reports/feature_importance.json
 python -m unittest discover -s tests
 ```
 
