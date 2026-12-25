@@ -35,6 +35,10 @@ class VisualizationTests(unittest.TestCase):
             self.assertEqual((ax.get_xscale(),ax.get_yscale()),('log','log'))
             np.testing.assert_allclose(ax.collections[0].get_offsets(),np.column_stack((actual,pred)))
             self.assertEqual(list(ax.lines[0].get_xdata()),list(ax.lines[0].get_ydata()))
+            self.assertFalse(any(t.get_text() == "đoán đúng" for t in ax.texts))
+        self.assertEqual(len(fig.legends), 1)
+        self.assertEqual([t.get_text() for t in fig.legends[0].get_texts()],
+                         ["Giá dự đoán = Giá thực tế (y = x)"])
         fig.canvas.draw()
 
     def test_tree_and_permutation(self):
