@@ -187,25 +187,31 @@ Do T50 tạo. RMSE tính bằng tỷ đồng trên thang giá gốc, kể cả k
   "unit": "tỷ đồng",
   "n_train": null,
   "n_test": null,
+  "baseline_mean": {"test_rmse": null, "test_r2": null, "test_medae": null},
   "models": {
     "linear_regression": {
       "config": {},
-      "train_rmse": null, "cv_rmse": null, "cv_r2": null,
-      "test_rmse": null, "test_r2": null
+      "train_rmse": null, "cv_rmse": null, "cv_r2": null, "cv_medae": null,
+      "test_rmse": null, "test_r2": null, "test_medae": null
     },
     "polynomial_regression": {
       "config": {"degree": null},
-      "train_rmse": null, "cv_rmse": null, "cv_r2": null,
-      "test_rmse": null, "test_r2": null
+      "train_rmse": null, "cv_rmse": null, "cv_r2": null, "cv_medae": null,
+      "test_rmse": null, "test_r2": null, "test_medae": null
     },
     "decision_tree": {
       "config": {"max_depth": null, "min_samples_split": null, "min_samples_leaf": null},
-      "train_rmse": null, "cv_rmse": null, "cv_r2": null,
-      "test_rmse": null, "test_r2": null
+      "train_rmse": null, "cv_rmse": null, "cv_r2": null, "cv_medae": null,
+      "test_rmse": null, "test_r2": null, "test_medae": null
     }
   }
 }
 ```
+
+- `medae` là sai số tuyệt đối trung vị: một nửa số tin sai ít hơn mức này.
+- `train_rmse` tính trên toàn bộ tập train bằng mô hình đã lưu. `cv_*` là trung bình 5 fold trên tập train.
+- `baseline_mean` là điểm khi luôn đoán giá trung bình của tập train.
+- Tạo bằng `python -m src.evaluate`.
 
 ### 6.3. `reports/feature_importance.json`
 

@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 from src.clean_data import clean, district, legal_status
-from src.config import DATA_PROCESSED, FEATURES, TARGET
+from src.config import DATA_PROCESSED, TARGET
 from src.data_loader import check_processed, load_split
 from src.preprocessing import build_preprocessor
 
