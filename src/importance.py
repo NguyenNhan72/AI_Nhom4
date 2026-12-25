@@ -6,6 +6,7 @@
 """
 import json
 
+import numpy as np
 import pandas as pd
 from sklearn.inspection import permutation_importance
 
@@ -39,6 +40,17 @@ def permutation(model, X, y):
                                  n_repeats=20, random_state=RANDOM_STATE)
     table = pd.DataFrame({"mean": res.importances_mean, "std": res.importances_std}, index=FEATURES)
     return table.sort_values("mean", ascending=False)
+
+
+def district_ratio(model, reference="Quận 7"):
+    """Giá mỗi khu vực gấp mấy lần khu vực gốc, khi các yếu tố khác như nhau (chỉ cho Linear Regression).
+
+    Mô hình học log(giá) nên exp của hiệu hai hệ số là số lần chênh lệch.
+    """
+    preprocessor, linear = model.regressor_[0], model.regressor_[-1]
+    coef = pd.Series(linear.coef_, index=preprocessor[-1].get_feature_names_out()).filter(like="cat__district_")
+    coef.index = coef.index.str.removeprefix("cat__district_")
+    return np.exp(coef - coef[reference]).sort_values(ascending=False)
 
 
 def main():

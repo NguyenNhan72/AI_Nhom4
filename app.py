@@ -4,7 +4,7 @@ from pathlib import Path
 
 import streamlit as st
 
-st.set_page_config(layout="wide", initial_sidebar_state="auto")
+st.set_page_config(page_title="Nhà Sài Gòn", layout="wide", initial_sidebar_state="auto")
 
 # Chỉ đăng ký 5 trang trong pages/. Dashboard là trang mặc định.
 pages = [
@@ -57,12 +57,14 @@ with st.sidebar:
 st.html("""
     <div class="sg-top">
         <span>TP. HỒ CHÍ MINH &nbsp; / &nbsp; BẤT ĐỘNG SẢN</span>
-        <span class="sg-tag">Bản mẫu · Chưa kết nối dữ liệu</span>
+        <span class="sg-tag">Dữ liệu tin rao 30/09/2025</span>
     </div>
 """)
 current_page.run()
 st.html("""
     <div class="sg-footer">
-        Chưa xác định năm thu thập dữ liệu. Giá thị trường hiện tại có thể đã thay đổi.
+        Dữ liệu: Ho Chi Minh City Real Estate Data 2025 (Kaggle, CC BY-NC 4.0), thu thập ngày 30/09/2025.
+        Giá dự đoán là giá rao bán ước tính, chỉ để tham khảo.<br>
+        Ảnh: Pimnl, Wikimedia Commons (CC0). Ranh giới quận, huyện: geoBoundaries, OCHA (CC BY 3.0 IGO).
     </div>
 """)
