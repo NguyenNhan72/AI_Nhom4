@@ -9,11 +9,12 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Tao lai du lieu va bieu do (can `data_public.csv` tai tu Kaggle trong `data/raw/`):
+Tao lai du lieu, bieu do va mo hinh (can `data_public.csv` tai tu Kaggle trong `data/raw/`):
 
 ```
 python -m src.clean_data      # data/processed/train.csv, test.csv
 python -m src.visualize       # reports/figures/eda_*.png
+python -m src.train           # models/*.pkl, reports/cv_results.json (2-3 phut)
 python -m unittest discover -s tests
 ```
 

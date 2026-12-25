@@ -1,0 +1,71 @@
+{
+  "target": "price",
+  "target_unit": "tỷ đồng",
+  "features": [
+    "area",
+    "width",
+    "bedrooms",
+    "district",
+    "property_type",
+    "frontage",
+    "legal_status"
+  ],
+  "ranges": {
+    "area": {
+      "min": 10.0,
+      "max": 10000.0
+    },
+    "width": {
+      "min": 1.0,
+      "max": 100.0
+    },
+    "bedrooms": {
+      "min": 1.0,
+      "max": 20.0
+    }
+  },
+  "categories": {
+    "district": [
+      "Huyện Bình Chánh",
+      "Huyện Cần Giờ",
+      "Huyện Củ Chi",
+      "Huyện Hóc Môn",
+      "Huyện Nhà Bè",
+      "Quận 1",
+      "Quận 10",
+      "Quận 11",
+      "Quận 12",
+      "Quận 3",
+      "Quận 4",
+      "Quận 5",
+      "Quận 6",
+      "Quận 7",
+      "Quận 8",
+      "Quận Bình Thạnh",
+      "Quận Bình Tân",
+      "Quận Gò Vấp",
+      "Quận Phú Nhuận",
+      "Quận Tân Bình",
+      "Quận Tân Phú",
+      "Thành phố Thủ Đức"
+    ],
+    "property_type": [
+      "Căn hộ chung cư",
+      "Nhà riêng",
+      "Đất"
+    ],
+    "frontage": [
+      "Không rõ",
+      "Trong hẻm",
+      "Đường chính"
+    ],
+    "legal_status": [
+      "Chưa có sổ riêng",
+      "Có sổ",
+      "Không rõ"
+    ]
+  },
+  "n_train": 14905,
+  "sklearn_version": "1.8.0",
+  "trained_at": "2026-12-25T07:13:11"
+}
