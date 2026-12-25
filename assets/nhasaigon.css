@@ -1,0 +1,112 @@
+/* Bảng màu và bố cục của Nhà Sài Gòn (T56). */
+.stApp {
+    --ink: #14353a;
+    --muted: #526d70;
+    --line: #dae5e2;
+    --accent: #00796d;
+    --mint: #baf1d7;
+    background: #f5f8f7;
+    color: var(--ink);
+    font-family: Inter, Arial, sans-serif;
+}
+.stApp [data-testid="stHeader"] {background: #f5f8f7; color: var(--ink)}
+.stApp [data-testid="stDecoration"] {display: none}
+.stApp .stMainBlockContainer {max-width: 1380px; padding: 4rem 3vw 2rem}
+.stApp .stHtml {color: var(--ink); font: 16px/1.5 Inter, Arial, sans-serif}
+.stApp .stHtml :is(h1,h2,p,small) {margin:0; padding:0; font-family:inherit; color:inherit}
+.stApp .stHtml p {color: var(--muted); font-size:16px; line-height:1.5}
+.stApp .stHtml h2 {font-size:20px; line-height:1.3; letter-spacing:-.4px; margin-bottom:8px}
+.stApp .stHtml h1, .stApp .sg-hero-copy h2 {
+    font-size:clamp(27px,2.6vw,36px); font-weight:700; letter-spacing:-1.2px;
+    line-height:1.25; margin:0 0 5px;
+}
+
+/* Thanh bên dùng liên kết thật của Streamlit để giữ điều hướng bàn phím. */
+.stApp [data-testid="stSidebar"] {background:#10393b; color:white}
+.stApp [data-testid="stSidebar"] button, .stApp [data-testid="stSidebar"] button span {color:#baf1d7}
+.stApp [data-testid="stSidebarUserContent"] {padding:0 0 24px}
+.stApp [data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap:7px}
+.sg-brand {display:flex; align-items:center; gap:11px; margin:0 10px 42px; color:#fff; font-size:22px; font-weight:bold}
+.sg-brand::before {content:""; width:32px; height:32px; background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http%3A//www.w3.org/2000/svg%22%20width=%2221%22%20height=%2221%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%2369bfa9%22%20stroke-width=%221.7%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M2%2011L12%203l10%208M5%209v12h14V9M10%2021v-7h4v7%22/%3E%3C/svg%3E") center/contain no-repeat}
+.sg-label, .sg-top span:first-child, .stApp .sg-hero-copy small {
+    font-size:12px; font-weight:700; letter-spacing:1.45px
+}
+.sg-label {color:#a9cfc9; margin:0 12px 12px}
+.stApp [data-testid="stSidebar"] a[data-testid="stPageLink-NavLink"] {
+    width:100%; display:flex; padding:14px; gap:13px; border-radius:10px;
+    color:#daeee9; background:transparent; text-decoration:none;
+}
+.stApp [data-testid="stSidebar"] a p {font:16px/1.5 Inter,Arial,sans-serif; color:inherit}
+.stApp [data-testid="stSidebar"] a span {color:inherit}
+.stApp [data-testid="stSidebar"] a [data-testid="stIconMaterial"] {color:#80cebc; font-size:22px}
+.stApp [data-testid="stSidebar"] a[data-testid="stPageLink-NavLink"]:hover {background:#23605a}
+.stApp [data-testid="stSidebar"] .st-key-sg-active a[data-testid="stPageLink-NavLink"] {
+    background:var(--mint); color:#10393b;
+}
+.stApp [data-testid="stSidebar"] .st-key-sg-active a p {font-weight:700}
+.stApp [data-testid="stSidebar"] .st-key-sg-active a [data-testid="stIconMaterial"] {color:#125851}
+.stApp a[data-testid="stPageLink-NavLink"]:focus-visible {outline:3px solid #fbd198; outline-offset:2px}
+
+.sg-top, .sg-line {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px}
+.sg-top {color:#08786d; padding-bottom:15px; border-bottom:1px solid var(--line)}
+.sg-tag {color:#34605b; background:#e3efec; font-size:14px; padding:6px 13px; border-radius:25px}
+.sg-footer {font-size:14px; color:var(--muted); margin:12px 0 0; border-top:1px solid var(--line); padding-top:16px}
+
+/* Khối giới thiệu trên trang tổng quan */
+.stApp .st-key-sg-hero {position:relative; background:#125851; border-radius:16px; padding:25px 28px; overflow:hidden}
+.stApp .sg-hero-copy {color:#fff; width:48%}
+.stApp .sg-hero-copy small {color:#a1f1cc}
+.stApp .sg-hero-copy h2 {margin:6px 0}
+.stApp .sg-hero-copy p, .stApp .sg-dark p {color:#d5f0eb}
+/* Ảnh nằm bên phải và mờ dần vào nền xanh để chữ luôn dễ đọc. */
+.stApp .st-key-sg-hero {min-height:250px; justify-content:center}
+.stApp .st-key-sg-hero > * {position:relative; z-index:1}
+.stApp .st-key-sg-hero::before {
+    content:""; position:absolute; inset:0 0 0 38%;
+    background:url("/app/static/hcmc_skyline.jpg") center 85%/cover; mask-image:linear-gradient(90deg,transparent,#000 65%);
+}
+.stApp .st-key-sg-hero a[data-testid="stPageLink-NavLink"] {
+    color:#fff; background:#00796d; width:fit-content; padding:12px 22px; border-radius:9px;
+    border:1px solid #56ae9e; text-decoration:none;
+}
+.stApp .st-key-sg-hero a p {color:#fff; font:700 16px/1.5 Inter,Arial,sans-serif}
+.stApp .st-key-sg-hero a:hover {background:#006459}
+
+/* Thẻ thông tin, bảng và khung biểu đồ */
+.sg-row {display:flex; flex-wrap:wrap; gap:16px}
+.sg-card {flex:1 1 200px; min-width:0; background:white; border:1px solid var(--line); border-radius:16px; padding:22px}
+.sg-card strong {display:block; font-size:29px; line-height:1.3}
+.sg-table {max-width:100%; overflow-x:auto; margin:12px 0}
+.stApp .sg-table table {width:100%; border-collapse:collapse; font-size:15px; color:var(--ink)}
+.stApp .sg-table :is(th,td) {padding:10px 12px; border:0; border-bottom:1px solid #e5edeb; white-space:nowrap; text-align:left}
+.stApp .sg-table td:last-child {white-space:normal}
+.stApp .sg-table th {background:#f1f6f5; color:#496266}
+.stApp [class*="st-key-sg-box"] {background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px}
+.sg-note {padding:16px; border-radius:10px; background:#e2f4ed; color:#195d51}
+
+/* Dự đoán giá */
+.stApp .st-key-sg-prediction {
+    background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px;
+    color:var(--ink); color-scheme:light;
+}
+.stApp .st-key-sg-prediction label p {color:var(--ink); font-weight:600}
+.stApp .st-key-sg-prediction [data-testid="stBaseButton-primary"] {
+    background:var(--accent); border-color:var(--accent); color:#fff;
+    min-height:46px; border-radius:9px; font-weight:600;
+}
+.stApp .st-key-sg-prediction [data-testid="stBaseButton-primary"]:hover {background:#125851}
+.sg-dark {background:#125851; color:white; align-self:flex-start; border:0}
+.sg-dark strong {font-size:40px; padding:12px 0 18px; border-bottom:1px solid #398178}
+.sg-line {margin:18px 0}
+@media (max-width:960px) {
+    .stApp .stMainBlockContainer {padding-inline:18px}
+    .sg-card {padding:18px}
+    .stApp .sg-hero-copy {width:100%}
+    .stApp .st-key-sg-hero::before {display:none}
+}
+@media (max-width:580px) {
+    .stApp .st-key-sg-hero {padding:20px}
+    .sg-row {display:grid; grid-template-columns:minmax(0,1fr)}
+    .stApp .st-key-sg-prediction {padding:16px}
+    .sg-top span:first-child, .sg-label {letter-spacing:1px}
+}

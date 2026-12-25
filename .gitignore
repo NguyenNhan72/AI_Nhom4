@@ -3,3 +3,8 @@ __pycache__/
 .ipynb_checkpoints/
 *.pyc
 .env
+CLAUDE.md
+
+# Du lieu goc co so dien thoai nguoi dang, chi de tren may
+data/raw/*
+!data/raw/.gitkeep
