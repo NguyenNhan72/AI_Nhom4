@@ -27,6 +27,11 @@ def predict_price(model, house):
     return price, price * 1000 / house["area"]
 
 
+def number(value):
+    """2500 -> '2.500', 9.65 -> '9,65'. Không dùng :g vì số lớn sẽ thành 2.5e+03."""
+    return f"{value:,.2f}".rstrip("0").rstrip(".").translate(str.maketrans(",.", ".,"))
+
+
 def warnings_for(house, price, metadata, train):
     """Lý do khiến dự đoán kém tin cậy: đầu vào, loại nhà ở khu vực hoặc giá nằm ngoài những gì train từng có."""
     messages = []
@@ -34,8 +39,8 @@ def warnings_for(house, price, metadata, train):
         value, limit = house[col], metadata["ranges"][col]
         # 0 ở width, bedrooms nghĩa là "không áp dụng" (contract mục 3), None là để trống.
         if value and not limit["min"] <= value <= limit["max"]:
-            messages.append(f"{label} {value:g} {unit} nằm ngoài dữ liệu huấn luyện "
-                            f"({limit['min']:g} đến {limit['max']:g} {unit}).")
+            messages.append(f"{label} {number(value)} {unit} nằm ngoài dữ liệu huấn luyện "
+                            f"({number(limit['min'])} đến {number(limit['max'])} {unit}).")
     # Từng số đều hợp lệ nhưng ghép lại có thể vô lý, ví dụ nhà 10 m² có 20 phòng ngủ.
     kind = train[train["property_type"] == house["property_type"]]
     for col, label in (("bedrooms", "Diện tích mỗi phòng ngủ"), ("width", "Chiều dài (diện tích chia chiều rộng)")):
@@ -44,15 +49,15 @@ def warnings_for(house, price, metadata, train):
             low, high = (kind["area"] / kind[col])[kind[col] > 0].quantile([0.005, 0.995])
             if not low <= ratio <= high:
                 unit = "m²" if col == "bedrooms" else "m"
-                messages.append(f"{label} là {ratio:.3g} {unit}, rất hiếm gặp với {house['property_type'].lower()} "
-                                f"(thường từ {low:.3g} đến {high:.3g} {unit}).")
+                messages.append(f"{label} là {number(ratio)} {unit}, rất hiếm gặp với {house['property_type'].lower()} "
+                                f"(thường từ {number(low)} đến {number(high)} {unit}).")
     same = (train["district"] == house["district"]) & (train["property_type"] == house["property_type"])
     if same.sum() < 10:
         messages.append(f"Dữ liệu huấn luyện chỉ có {same.sum()} tin loại {house['property_type'].lower()} "
                         f"ở {house['district']}.")
     low, high = train["price"].min(), train["price"].max()
     if not low <= price <= high:
-        messages.append(f"Giá dự đoán nằm ngoài mức giá trong dữ liệu ({low:g} đến {high:g} tỷ đồng).")
+        messages.append(f"Giá dự đoán nằm ngoài mức giá trong dữ liệu ({number(low)} đến {number(high)} tỷ đồng).")
     return messages
 
 

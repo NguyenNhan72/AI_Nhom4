@@ -62,6 +62,10 @@ class PredictTests(unittest.TestCase):
         self.assertTrue(any("Chiều dài" in m for m in warnings_for({**tiny, "width": 50.0}, 4.5, self.metadata, self.train)))
         self.assertIn("Giá dự đoán", warnings_for(FLAT, 5000, self.metadata, self.train)[0])
 
+        # Số lớn phải viết đầy đủ kiểu Việt Nam, không phải 2.5e+03.
+        self.assertIn("2.500 m²", warnings_for({**FLAT, "area": 5000.0}, 4.5, self.metadata, self.train)[0])
+        self.assertIn("2.000.000 m²", warnings_for({**FLAT, "area": 2e6}, 4.5, self.metadata, self.train)[0])
+
     def test_similar(self):
         self.assertGreater(len(similar_prices(FLAT, self.train)), 100)
 
