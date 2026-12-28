@@ -1,0 +1,8 @@
+{
+    "random_state": 42,
+    "test_size": 0.2,
+    "train_size": 0.8,
+    "total_rows": 18632,
+    "train_rows": 14905,
+    "test_rows": 3727
+}
