@@ -108,7 +108,7 @@ Lý thuyết chi tiết: [Linear và Polynomial](docs/theory_linear_poly.md), [D
 
 ## 9. Chạy lại từ đầu
 
-Tải `data_public.csv` từ Kaggle, đặt vào `data/raw/`, rồi chạy lần lượt:
+Tải `data_public.csv` từ Kaggle, đặt vào `data/raw/` (tạo thư mục nếu chưa có), rồi chạy lần lượt:
 
 ```
 python -m src.clean_data      # data/processed/train.csv, test.csv
@@ -128,6 +128,7 @@ Muốn mở notebook thì cài thêm `pip install notebook`.
 app.py                  Khung web và menu
 pages/                  5 trang web
 ui_t57.py               Thành phần giao diện và biểu đồ dùng chung
+web_resources.py        Đọc dữ liệu và mô hình cho web, báo lỗi khi thiếu file
 prediction_form.py      Kiểm tra thông tin người dùng nhập
 src/                    Làm sạch, tiền xử lý, huấn luyện, đánh giá, dự đoán
 notebooks/              01 đến 04: khám phá, tiền xử lý, thực nghiệm, độ quan trọng
