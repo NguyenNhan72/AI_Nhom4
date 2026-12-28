@@ -3,9 +3,11 @@ import streamlit as st
 
 from src.config import FIGURES_DIR
 from src.evaluate import MODEL_NAMES
-from ui_t57 import bar_chart, card, heading, note, report, row, show_chart, table, vn
+from ui_t57 import bar_chart, card, heading, note, resource_panel, row, show_chart, table, vn
+from web_resources import read_bytes, report
 
-metrics = report("metrics")
+with resource_panel(required=True):
+    metrics = report("metrics")
 scores = pd.DataFrame(metrics["models"]).T.rename(index=MODEL_NAMES)
 baseline = metrics["baseline_mean"]
 
@@ -48,4 +50,5 @@ row(
 
 with st.container(key="sg-box-actual"):
     st.html("<h2>Giá thật và giá dự đoán</h2><p>Mỗi chấm là một tin kiểm thử. Chấm càng gần đường đứt nét thì đoán càng đúng.</p>")
-    st.image(FIGURES_DIR / "model_actual_vs_predicted.png", width="stretch")
+    with resource_panel():
+        st.image(read_bytes(FIGURES_DIR / "model_actual_vs_predicted.png"), width="stretch")

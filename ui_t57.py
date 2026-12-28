@@ -1,34 +1,29 @@
 """Các thành phần trình bày dùng chung cho 5 trang."""
 
 import json
+from contextlib import contextmanager
 from html import escape
 
 import altair as alt
 import streamlit as st
 
 from src.config import ROOT_DIR
-from src.data_loader import load_split
-from src.evaluate import load_models
+from web_resources import ResourceError, read_bytes
 
 GREEN, INK, MUTED, GRID = "#00796d", "#14353a", "#526d70", "#e5edeb"
 MAP_COLORS = ["#d5ece4", "#9fd3c4", "#58ad9b", "#1b7f72", "#0b4a44"]
 TYPE_ICONS = {"Căn hộ chung cư": ":material/apartment:", "Nhà riêng": ":material/house:", "Đất": ":material/landscape:"}
 
 
-@st.cache_data
-def train_data():
-    """Chỉ dùng tập train để vẽ, tập test giữ riêng cho đánh giá."""
-    X, y = load_split("train")
-    return X.assign(price=y)
-
-
-@st.cache_resource
-def models():
-    return load_models()
-
-
-def report(name):
-    return json.loads((ROOT_DIR / "reports" / f"{name}.json").read_text(encoding="utf-8"))
+@contextmanager
+def resource_panel(*, required=False):
+    """Giữ điều hướng và các khối độc lập khi tài nguyên bị thiếu hoặc hỏng."""
+    try:
+        yield
+    except ResourceError as exc:
+        st.error(str(exc))
+        if required:
+            st.stop()
 
 
 def vn(value, digits=0):
@@ -55,11 +50,12 @@ def card(title, body, *, dark=False):
 def table(headers, rows):
     columns = "".join(f'<th scope="col">{escape(h)}</th>' for h in headers)
     body = "".join(
-        "<tr>" + "".join(f"<td>{escape(value)}</td>" for value in values) + "</tr>"
+        "<tr>" + "".join(f'<td title="{escape(label)}">{escape(value)}</td>'
+                              for label, value in zip(headers, values, strict=True)) + "</tr>"
         for values in rows
     )
     return (
-        '<div class="sg-table"><table>'
+        '<div class="sg-table" tabindex="0" role="region" aria-label="Bảng dữ liệu"><table>'
         f"<thead><tr>{columns}</tr></thead><tbody>{body}</tbody></table></div>"
     )
 
@@ -80,10 +76,15 @@ def show_chart(key, title, caption, chart):
 
 def district_map(series, unit):
     """Tô màu 22 quận, huyện theo series (index là tên khu vực)."""
-    shapes = json.loads((ROOT_DIR / "assets" / "hcmc_districts.geojson").read_text(encoding="utf-8"))["features"]
-    for shape in shapes:
-        value = float(series[shape["properties"]["district"]])
-        shape["properties"].update(value=value, text=vn(value))
+    try:
+        shapes = json.loads(read_bytes(ROOT_DIR / "assets" / "hcmc_districts.geojson"))["features"]
+        if not isinstance(shapes, list) or not shapes:
+            raise ValueError
+        for shape in shapes:
+            value = float(series[shape["properties"]["district"]])
+            shape["properties"].update(value=value, text=vn(value))
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ResourceError("Không thể ghép bản đồ với dữ liệu quận, huyện.") from exc
     return alt.Chart(alt.Data(values=shapes), height=640).mark_geoshape(stroke="white", strokeWidth=1).encode(
         color=alt.Color("properties.value:Q", scale=alt.Scale(type="threshold", domain=[30, 60, 90, 140], range=MAP_COLORS),
                         legend=alt.Legend(title=unit, orient="bottom-left", labelFontSize=13, titleFontSize=13,
@@ -98,7 +99,7 @@ def bar_chart(series, unit, digits=0):
     data["text"] = [vn(v, digits) for v in data["value"]]
     base = alt.Chart(data, height=alt.Step(30)).encode(
         y=alt.Y("name:N", sort=None, title=None),
-        x=alt.X("value:Q", title=unit, scale=alt.Scale(domain=[0, float(series.max()) * 1.18]),
+        x=alt.X("value:Q", title=unit, scale=alt.Scale(domain=[min(0, float(series.min())), max(0, float(series.max())) * 1.18 or 1]),
                 axis=alt.Axis(labels=False, grid=False)),
         tooltip=[alt.Tooltip("name:N", title="Nhóm"), alt.Tooltip("text:N", title=unit)],
     )

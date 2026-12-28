@@ -4,7 +4,8 @@ import streamlit as st
 from src.evaluate import MODEL_NAMES
 from src.importance import district_ratio
 from src.visualize import LABELS
-from ui_t57 import bar_chart, card, heading, models, note, report, row, show_chart, table, vn
+from ui_t57 import bar_chart, card, heading, note, resource_panel, row, show_chart, table, vn
+from web_resources import ResourceError, model, report
 
 MEANING = {
     "area": "Nhà rộng hơn thì đắt hơn, nhưng giá mỗi m² giảm dần.",
@@ -16,7 +17,8 @@ MEANING = {
     "legal_status": "Tình trạng sổ. Hơn một nửa số tin không ghi rõ.",
 }
 
-data = report("feature_importance")
+with resource_panel(required=True):
+    data = report("feature_importance")
 tree = pd.DataFrame(data["decision_tree_importance"]).set_index("feature")["importance"] * 100
 perm = pd.DataFrame({name: {r["feature"]: r["mean"] for r in rows}
                      for name, rows in data["permutation_importance"].items()}).loc[tree.index]
@@ -39,8 +41,13 @@ row(card("Permutation importance ở ba mô hình",
          + table(["Đặc trưng", *(MODEL_NAMES[m] for m in perm)],
                  [[LABELS[f], *(vn(v, 2) for v in values)] for f, values in perm.iterrows()])))
 
-show_chart("ratio", "Giá theo khu vực so với Quận 7", "Từ hệ số của Linear Regression, khi các yếu tố khác như nhau. Quận 7 bằng 1.",
-           bar_chart(district_ratio(models()["linear_regression"]), "Số lần", 2))
+with resource_panel():
+    try:
+        ratios = district_ratio(model("linear_regression"))
+    except (AttributeError, KeyError, IndexError, TypeError, ValueError) as exc:
+        raise ResourceError("Không đọc được hệ số khu vực của Linear Regression.") from exc
+    show_chart("ratio", "Giá theo khu vực so với Quận 7", "Từ hệ số của Linear Regression, khi các yếu tố khác như nhau. Quận 7 bằng 1.",
+               bar_chart(ratios, "Số lần", 2))
 row(
     card("Mặt tiền và pháp lý", "<p>Hai yếu tố này gần như không ảnh hưởng trong dữ liệu, nhiều khả năng vì rất nhiều tin không ghi rõ. "
          "Không nên kết luận rằng chúng không ảnh hưởng đến giá thật.</p>"),
