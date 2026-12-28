@@ -1,19 +1,45 @@
+import math
+
 import altair as alt
 import streamlit as st
 
 from src.config import RANDOM_STATE
 from src.visualize import LABELS, correlation
-from ui_t57 import GREEN, INK, bar_chart, card, heading, row, show_chart, table, train_data, vn
+from ui_t57 import GREEN, INK, bar_chart, card, heading, resource_panel, row, show_chart, table, vn
+from web_resources import train_data
+
+
+def change_page(page=1):
+    st.session_state.analysis_page = page
+
+
+def clear_filters():
+    st.session_state.filter_district = []
+    st.session_state.filter_type = []
+    change_page()
+
+
+def paginate(data, page, size):
+    pages = max(1, math.ceil(len(data) / size))
+    page = min(max(1, page), pages)
+    return data.iloc[(page - 1) * size:page * size], page, pages
+
 
 heading(
     "Phân tích dữ liệu",
     "Các tin trong tập huấn luyện. Tập kiểm thử được giữ riêng để đánh giá mô hình.",
 )
-df = train_data()
+with resource_panel(required=True):
+    df = train_data()
 
+if "filter_district" not in st.session_state:
+    change_page()
 left, right = st.columns(2)
-districts = left.multiselect(LABELS["district"], sorted(df["district"].unique()), placeholder="Tất cả", key="filter_district")
-kinds = right.multiselect(LABELS["property_type"], sorted(df["property_type"].unique()), placeholder="Tất cả", key="filter_type")
+districts = left.multiselect(LABELS["district"], sorted(df["district"].unique()), placeholder="Tất cả",
+                             key="filter_district", on_change=change_page)
+kinds = right.multiselect(LABELS["property_type"], sorted(df["property_type"].unique()), placeholder="Tất cả",
+                          key="filter_type", on_change=change_page)
+st.button("Xóa lọc", disabled=not (districts or kinds), on_click=clear_filters, key="clear_filters")
 view = df
 if districts:
     view = view[view["district"].isin(districts)]
@@ -51,20 +77,27 @@ with left:
         tooltip=[alt.Tooltip("district", title="Khu vực"), alt.Tooltip("property_type", title="Loại"),
                  alt.Tooltip("area", title="Diện tích (m²)"), alt.Tooltip("price", title="Giá (tỷ đồng)")],
     )
-    show_chart("scatter", "Diện tích và giá", f"Mỗi chấm là một tin, {vn(len(sample))} tin chọn ngẫu nhiên. "
-               "Nhà rộng hơn thường đắt hơn nhưng giá rất phân tán.", points)
+    show_chart("scatter", "Diện tích và giá", f"Mỗi chấm là một tin. Hiển thị {vn(len(sample))} trong {vn(len(view))} tin sau lọc.", points)
 with right:
-    corr = correlation(df).rename_axis("a").reset_index().melt("a", var_name="b", value_name="r")
-    corr["text"] = [vn(r, 2) for r in corr["r"]]
+    corr = correlation(view).rename_axis("a").reset_index().melt("a", var_name="b", value_name="r")
+    corr["text"] = [vn(r, 2) if math.isfinite(r) else "—" for r in corr["r"]]
     order = [LABELS[c] for c in ("area", "width", "bedrooms", "price")]
     grid = alt.Chart(corr, height=340).encode(
-        x=alt.X("a:N", sort=order, title=None, axis=alt.Axis(labelAngle=0)), y=alt.Y("b:N", sort=order, title=None))
-    show_chart("corr", "Tương quan Spearman", "Tính trên toàn bộ tập huấn luyện. Càng gần 1 thì càng tăng cùng nhau.",
+        x=alt.X("a:N", sort=order, title=None, axis=alt.Axis(labelAngle=-35)), y=alt.Y("b:N", sort=order, title=None))
+    show_chart("corr", "Tương quan Spearman", "Tính sau lọc. Dấu — cho biết thiếu dữ liệu hoặc giá trị không thay đổi.",
                grid.mark_rect(stroke="white", strokeWidth=2).encode(color=alt.Color(
                    "r:Q", legend=None, scale=alt.Scale(domain=[-1, 0, 1], range=["#f47230", "#f1f6f5", "#4fb3a5"])))
                + grid.mark_text(color=INK, fontSize=14).encode(text="text:N"))
 
 with st.container(key="sg-box-records"):
     st.html("<h2>Xem dữ liệu</h2><p>Bấm vào tên cột để sắp xếp. Chiều rộng 0 ở chung cư và phòng ngủ 0 ở đất nghĩa là không áp dụng.</p>")
-    st.dataframe(view.drop(columns="unit_price").rename(columns={**LABELS, "area": "Diện tích (m²)", "width": "Chiều rộng (m)",
-                                                                  "price": "Giá (tỷ đồng)"}), hide_index=True, height=320)
+    with st.container(key="sg-pagination", horizontal=True, vertical_alignment="bottom"):
+        size = st.selectbox("Số tin mỗi trang", [50, 100, "Tất cả"], key="page_size",
+                            width=145, on_change=change_page)
+        part, page, pages = paginate(view, st.session_state.analysis_page, len(view) if size == "Tất cả" else size)
+        change_page(page)
+        st.button("Trang trước", disabled=page == 1, on_click=change_page, args=(page - 1,), key="prev_page")
+        st.button("Trang sau", disabled=page == pages, on_click=change_page, args=(page + 1,), key="next_page")
+    st.caption(f"Trang {page}/{pages} · {vn(len(view))} tin. Chọn “Tất cả” để sắp xếp toàn bộ bảng.")
+    st.dataframe(part.drop(columns="unit_price").rename(columns={**LABELS, "area": "Diện tích (m²)", "width": "Chiều rộng (m)",
+                                                                  "price": "Giá (tỷ đồng)"}), hide_index=True, height=320, placeholder="—")

@@ -1,0 +1,450 @@
+{
+  "n_test": 3727,
+  "tree_importance_sum": 1.0,
+  "permutation_metric": "medae",
+  "n_repeats": 20,
+  "all_pass": true,
+  "checks": [
+    {
+      "model": "decision_tree",
+      "feature": "area",
+      "metric": "mdi",
+      "recorded": 0.5317910924984824,
+      "recomputed": 0.5317910924984824,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "district",
+      "metric": "mdi",
+      "recorded": 0.30137927009613413,
+      "recomputed": 0.30137927009613413,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "width",
+      "metric": "mdi",
+      "recorded": 0.07436350743497537,
+      "recomputed": 0.07436350743497537,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "bedrooms",
+      "metric": "mdi",
+      "recorded": 0.07194703141683388,
+      "recomputed": 0.07194703141683388,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "property_type",
+      "metric": "mdi",
+      "recorded": 0.01094660413963643,
+      "recomputed": 0.01094660413963643,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "frontage",
+      "metric": "mdi",
+      "recorded": 0.0061403710674926126,
+      "recomputed": 0.0061403710674926126,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "legal_status",
+      "metric": "mdi",
+      "recorded": 0.0034321233464451283,
+      "recomputed": 0.0034321233464451283,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "linear_regression",
+      "feature": "area",
+      "metric": "permutation_mean",
+      "recorded": 2.4013642672729314,
+      "recomputed": 2.4013642672729314,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "linear_regression",
+      "feature": "area",
+      "metric": "permutation_std",
+      "recorded": 0.07276972675054483,
+      "recomputed": 0.07276972675054487,
+      "abs_difference": 4.163336342344337e-17,
+      "pass": true
+    },
+    {
+      "model": "linear_regression",
+      "feature": "district",
+      "metric": "permutation_mean",
+      "recorded": 1.9032376843726748,
+      "recomputed": 1.9032376843726753,
+      "abs_difference": 4.440892098500626e-16,
+      "pass": true
+    },
+    {
+      "model": "linear_regression",
+      "feature": "district",
+      "metric": "permutation_std",
+      "recorded": 0.07561195288693348,
+      "recomputed": 0.07561195288693347,
+      "abs_difference": 1.3877787807814457e-17,
+      "pass": true
+    },
+    {
+      "model": "linear_regression",
+      "feature": "property_type",
+      "metric": "permutation_mean",
+      "recorded": 1.106689590850171,
+      "recomputed": 1.106689590850171,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "linear_regression",
+      "feature": "property_type",
+      "metric": "permutation_std",
+      "recorded": 0.05388217822987831,
+      "recomputed": 0.05388217822987833,
+      "abs_difference": 2.0816681711721685e-17,
+      "pass": true
+    },
+    {
+      "model": "linear_regression",
+      "feature": "bedrooms",
+      "metric": "permutation_mean",
+      "recorded": 1.101859706871259,
+      "recomputed": 1.101859706871259,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "linear_regression",
+      "feature": "bedrooms",
+      "metric": "permutation_std",
+      "recorded": 0.06738751902606718,
+      "recomputed": 0.06738751902606718,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "linear_regression",
+      "feature": "width",
+      "metric": "permutation_mean",
+      "recorded": 0.7175207837521625,
+      "recomputed": 0.7175207837521602,
+      "abs_difference": 2.3314683517128287e-15,
+      "pass": true
+    },
+    {
+      "model": "linear_regression",
+      "feature": "width",
+      "metric": "permutation_std",
+      "recorded": 0.05002461552821743,
+      "recomputed": 0.050024615528220115,
+      "abs_difference": 2.6853519408120974e-15,
+      "pass": true
+    },
+    {
+      "model": "linear_regression",
+      "feature": "frontage",
+      "metric": "permutation_mean",
+      "recorded": 0.026449669545698672,
+      "recomputed": 0.02644966954569976,
+      "abs_difference": 1.0894063429134349e-15,
+      "pass": true
+    },
+    {
+      "model": "linear_regression",
+      "feature": "frontage",
+      "metric": "permutation_std",
+      "recorded": 0.010921665007338988,
+      "recomputed": 0.010921665007338361,
+      "abs_difference": 6.262351748276274e-16,
+      "pass": true
+    },
+    {
+      "model": "linear_regression",
+      "feature": "legal_status",
+      "metric": "permutation_mean",
+      "recorded": 0.01999754245108105,
+      "recomputed": 0.019997542451081006,
+      "abs_difference": 4.5102810375396984e-17,
+      "pass": true
+    },
+    {
+      "model": "linear_regression",
+      "feature": "legal_status",
+      "metric": "permutation_std",
+      "recorded": 0.012468797443296589,
+      "recomputed": 0.012468797443297092,
+      "abs_difference": 5.030698080332741e-16,
+      "pass": true
+    },
+    {
+      "model": "polynomial_regression",
+      "feature": "area",
+      "metric": "permutation_mean",
+      "recorded": 2.718769547646489,
+      "recomputed": 2.718769547646489,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "polynomial_regression",
+      "feature": "area",
+      "metric": "permutation_std",
+      "recorded": 0.06791364014374014,
+      "recomputed": 0.0679136401437401,
+      "abs_difference": 4.163336342344337e-17,
+      "pass": true
+    },
+    {
+      "model": "polynomial_regression",
+      "feature": "district",
+      "metric": "permutation_mean",
+      "recorded": 2.1548450122507226,
+      "recomputed": 2.1548450122507226,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "polynomial_regression",
+      "feature": "district",
+      "metric": "permutation_std",
+      "recorded": 0.08210263962781689,
+      "recomputed": 0.08210263962781687,
+      "abs_difference": 1.3877787807814457e-17,
+      "pass": true
+    },
+    {
+      "model": "polynomial_regression",
+      "feature": "width",
+      "metric": "permutation_mean",
+      "recorded": 1.2783569562119728,
+      "recomputed": 1.2783569562119728,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "polynomial_regression",
+      "feature": "width",
+      "metric": "permutation_std",
+      "recorded": 0.0440503139433188,
+      "recomputed": 0.0440503139433188,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "polynomial_regression",
+      "feature": "property_type",
+      "metric": "permutation_mean",
+      "recorded": 0.592539165802583,
+      "recomputed": 0.592539165802583,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "polynomial_regression",
+      "feature": "property_type",
+      "metric": "permutation_std",
+      "recorded": 0.02431120776879353,
+      "recomputed": 0.024311207768793548,
+      "abs_difference": 1.734723475976807e-17,
+      "pass": true
+    },
+    {
+      "model": "polynomial_regression",
+      "feature": "bedrooms",
+      "metric": "permutation_mean",
+      "recorded": 0.38970585738756575,
+      "recomputed": 0.38970585738756575,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "polynomial_regression",
+      "feature": "bedrooms",
+      "metric": "permutation_std",
+      "recorded": 0.023177424032805843,
+      "recomputed": 0.023177424032805843,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "polynomial_regression",
+      "feature": "legal_status",
+      "metric": "permutation_mean",
+      "recorded": 0.02539476854555588,
+      "recomputed": 0.02539476854555588,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "polynomial_regression",
+      "feature": "legal_status",
+      "metric": "permutation_std",
+      "recorded": 0.014289884521069508,
+      "recomputed": 0.014289884521069508,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "polynomial_regression",
+      "feature": "frontage",
+      "metric": "permutation_mean",
+      "recorded": 0.015964650464204522,
+      "recomputed": 0.015964650464204568,
+      "abs_difference": 4.5102810375396984e-17,
+      "pass": true
+    },
+    {
+      "model": "polynomial_regression",
+      "feature": "frontage",
+      "metric": "permutation_std",
+      "recorded": 0.011075076933964421,
+      "recomputed": 0.01107507693396443,
+      "abs_difference": 8.673617379884035e-18,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "area",
+      "metric": "permutation_mean",
+      "recorded": 2.9006772274934534,
+      "recomputed": 2.9006772274934534,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "area",
+      "metric": "permutation_std",
+      "recorded": 0.08415949732010054,
+      "recomputed": 0.08415949732010032,
+      "abs_difference": 2.220446049250313e-16,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "district",
+      "metric": "permutation_mean",
+      "recorded": 1.713262683703751,
+      "recomputed": 1.713262683703751,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "district",
+      "metric": "permutation_std",
+      "recorded": 0.05416765774459643,
+      "recomputed": 0.05416765774459643,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "width",
+      "metric": "permutation_mean",
+      "recorded": 0.5847680661018704,
+      "recomputed": 0.5847680661018704,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "width",
+      "metric": "permutation_std",
+      "recorded": 0.0313334776916363,
+      "recomputed": 0.03133347769163622,
+      "abs_difference": 8.326672684688674e-17,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "bedrooms",
+      "metric": "permutation_mean",
+      "recorded": 0.35120640686500326,
+      "recomputed": 0.35120640686500326,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "bedrooms",
+      "metric": "permutation_std",
+      "recorded": 0.016075897638202004,
+      "recomputed": 0.016075897638202004,
+      "abs_difference": 0.0,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "frontage",
+      "metric": "permutation_mean",
+      "recorded": 0.12478127094329113,
+      "recomputed": 0.12478127094329095,
+      "abs_difference": 1.8041124150158794e-16,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "frontage",
+      "metric": "permutation_std",
+      "recorded": 0.019820702728696286,
+      "recomputed": 0.019820702728696227,
+      "abs_difference": 5.898059818321144e-17,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "property_type",
+      "metric": "permutation_mean",
+      "recorded": 0.10882515248686069,
+      "recomputed": 0.10882515248686073,
+      "abs_difference": 4.163336342344337e-17,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "property_type",
+      "metric": "permutation_std",
+      "recorded": 0.016270551116157318,
+      "recomputed": 0.016270551116157335,
+      "abs_difference": 1.734723475976807e-17,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "legal_status",
+      "metric": "permutation_mean",
+      "recorded": 0.05733077006393626,
+      "recomputed": 0.057330770063936595,
+      "abs_difference": 3.3306690738754696e-16,
+      "pass": true
+    },
+    {
+      "model": "decision_tree",
+      "feature": "legal_status",
+      "metric": "permutation_std",
+      "recorded": 0.014432051410158298,
+      "recomputed": 0.014432051410158521,
+      "abs_difference": 2.237793284010081e-16,
+      "pass": true
+    }
+  ]
+}

@@ -151,8 +151,8 @@ def actual_vs_predicted(actual, predictions):
         plain_log(ax, "y")
         ax.set(title=name, xlabel="Giá thật (tỷ đồng, trục log)")
     axes[0].set_ylabel("Giá dự đoán (tỷ đồng, trục log)")
-    axes[0].annotate("đoán đúng", (ends[1], ends[1]), xytext=(-8, -2), textcoords="offset points",
-                     ha="right", color="#666666")
+    fig.legend([axes[0].lines[0]], ["Giá dự đoán = Giá thực tế (y = x)"],
+               loc="outside lower center", frameon=False)
     return fig
 
 

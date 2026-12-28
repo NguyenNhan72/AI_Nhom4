@@ -1,0 +1,20 @@
+{
+  "n_train": 14905,
+  "folds": 5,
+  "random_state": 42,
+  "target_training": "log(price)",
+  "score_unit": "tỷ đồng",
+  "config": {
+    "max_depth": null,
+    "min_samples_split": 2,
+    "min_samples_leaf": 1
+  },
+  "scores": {
+    "train_rmse": 2.579730320258868,
+    "cv_rmse": 41.942376664622,
+    "cv_rmse_std": 4.041521171396788,
+    "cv_r2": 0.035113833830035836,
+    "cv_medae": 1.9109103212956384
+  },
+  "rmse_gap_cv_minus_train": 39.362646344363135
+}

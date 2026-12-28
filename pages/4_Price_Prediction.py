@@ -1,14 +1,17 @@
+import math
 from html import escape
 
 import streamlit as st
 
 from prediction_form import CATEGORY_LABELS, NOT_APPLICABLE, validate
 from src.evaluate import MODEL_NAMES
-from src.predict import load_metadata, predict_price, similar_prices, warnings_for
-from ui_t57 import TYPE_ICONS, card, heading, models, note, report, row, train_data, vn
+from src.predict import predict_price, similar_prices, warnings_for
+from ui_t57 import TYPE_ICONS, card, heading, note, resource_panel, row, vn
+from web_resources import ResourceError, model, report, train_data
 
 heading("Dự đoán giá", "Nhập thông tin bất động sản, chọn mô hình rồi bấm Dự đoán giá.")
-metadata = load_metadata()
+with resource_panel(required=True):
+    metadata = report("metadata")
 options = metadata["categories"]
 house, slots = {}, {}
 
@@ -58,16 +61,25 @@ errors = validate(house, options) if submitted else {}
 for name, message in errors.items():
     slots[name].error(message)
 
-with right:
+with right, resource_panel():
     if submitted and not errors:
         train = train_data()
-        price, unit_price = predict_price(models()[model_key], house)
-        medae = report("metrics")["models"][model_key]["test_medae"]
+        estimator = model(model_key)
+        try:
+            price, unit_price = predict_price(estimator, house)
+            if not all(math.isfinite(v) and v > 0 for v in (price, unit_price)):
+                raise ValueError
+        except (ValueError, TypeError, ArithmeticError, AttributeError, IndexError, KeyError) as exc:
+            raise ResourceError("Không tính được giá hợp lệ. Hãy kiểm tra thông tin và mô hình đã chọn.") from exc
+        detail = ""
+        with resource_panel():
+            medae = report("metrics")["models"][model_key]["test_medae"]
+            detail = f"<p>Một nửa số tin kiểm thử lệch dưới {vn(medae, 2)} tỷ, nửa còn lại lệch nhiều hơn.</p>"
         row(card("Giá dự đoán", f"""
             <strong>{vn(price, 2)} tỷ đồng</strong>
             <div class="sg-line">Đơn giá <b>{vn(unit_price, 1)} triệu đồng/m²</b></div>
             <div class="sg-line">Mô hình <b>{escape(MODEL_NAMES[model_key])}</b></div>
-            <p>Một nửa số tin kiểm thử lệch dưới {vn(medae, 2)} tỷ, nửa còn lại lệch nhiều hơn.</p>
+            {detail}
         """, dark=True))
         for message in warnings_for(house, price, metadata, train):
             st.warning(f"{message} Kết quả có thể sai nhiều.", icon=":material/warning:")

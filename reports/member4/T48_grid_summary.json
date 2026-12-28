@@ -1,0 +1,35 @@
+{
+  "n_train": 14905,
+  "folds": 5,
+  "random_state": 42,
+  "unit": "tỷ đồng",
+  "grid": {
+    "max_depth": [
+      8,
+      12,
+      16,
+      20,
+      null
+    ],
+    "min_samples_split": [
+      2,
+      20,
+      50
+    ],
+    "min_samples_leaf": [
+      1,
+      5,
+      10,
+      20
+    ]
+  },
+  "n_candidates": 60,
+  "best_params": {
+    "max_depth": 20,
+    "min_samples_leaf": 5,
+    "min_samples_split": 50
+  },
+  "best_cv_rmse": 32.88037422641049,
+  "matches_frozen_config": true,
+  "matches_frozen_cv_rmse": true
+}
